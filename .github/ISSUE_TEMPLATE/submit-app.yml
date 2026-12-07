@@ -1,0 +1,57 @@
+name: "✨ Запропонувати програму / Suggest App"
+description: "Додати новий браузер, софт, месенджер або утиліту в каталог MeowLab Tech"
+title: "app: Назва програми"
+labels: ["✨ submission", "📥 needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Додавання нової програми в MeowLab Tech
+        Заповніть форму нижче. Усі програми перевіряються на офіційне джерело, безпеку та ліцензію.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Категорія / Category
+      options:
+        - "browser (Браузер)"
+        - "creative (Медіа та софт)"
+        - "social (Соцмережі та месенджери)"
+        - "dev (Розробка)"
+        - "utility (Утиліти та система)"
+    validations:
+      required: true
+  - type: input
+    id: developer
+    attributes:
+      label: Розробник та країна / Developer & Country
+      placeholder: "Наприклад: Mozilla Foundation (US)"
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Офіційний сайт / Official Website
+      placeholder: "https://example.com"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Вихідний код (якщо Open Source) / Source Repository
+      placeholder: "https://github.com/org/repo"
+  - type: dropdown
+    id: license
+    attributes:
+      label: Відкритість коду / Open Source
+      options:
+        - "Open Source (MIT / GPL / Apache / MPL)"
+        - "Closed Source (Freeware / Proprietary)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Опис та оцінка безпеки / Description & Safety notes
+      placeholder: "Коротко опишіть призначення програми, плюси та чи є нюанси приватності/телеметрії..."
+    validations:
+      required: true

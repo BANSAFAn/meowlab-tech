@@ -1,6 +1,9 @@
 ---
 import { TECH_APPS } from '../../data/apps';
 import { CATEGORIES, COUNTRIES, type TechApp } from '../../data/types';
+import { FLAG_SVGS } from '../../i18n/translations';
+import iconsMap from '../../data/icons.json';
+import reviewsData from '../../../public/data/reviews.json';
 import '../../styles/tech.css';
 
 export function getStaticPaths() {
@@ -15,10 +18,56 @@ interface Props {
 }
 
 const { app } = Astro.props;
-const c = COUNTRIES[app.country] || { uk: app.country, en: app.country, flag: '🌐' };
+const siteOrigin = Astro.site?.origin || 'https://tech.meowlab.fun';
+const canonicalUrl = `${siteOrigin}/app/${app.slug}/`;
+const c = COUNTRIES[app.country] || { uk: app.country, en: app.country, flag: '' };
 const catMeta = CATEGORIES.find((x) => x.id === app.category);
-const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.faviconDomain)}&sz=128`;
+const icons = iconsMap as Record<string, string>;
+const iconSrc = icons[app.slug] || '/favicon.svg';
 const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.slug !== app.slug).slice(0, 3);
+const rev = (reviewsData as any)?.apps?.[app.slug] || null;
+const issueUrl = rev?.issueNumber
+  ? `https://github.com/BANSAFAn/meowlab-tech/issues/${rev.issueNumber}`
+  : `https://github.com/BANSAFAn/meowlab-tech/issues/new?title=${encodeURIComponent(`${app.category}: ${app.name}`)}&labels=${encodeURIComponent(`💬 review,${app.category}`)}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'MeowLab Tech', item: `${siteOrigin}/` },
+        { '@type': 'ListItem', position: 2, name: app.name, item: canonicalUrl },
+      ],
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: app.name,
+      applicationCategory: catMeta?.en || app.category,
+      operatingSystem: app.platforms.join(', '),
+      url: canonicalUrl,
+      downloadUrl: app.downloadUrl,
+      softwareHelp: app.website,
+      author: { '@type': 'Organization', name: app.developer },
+      offers: {
+        '@type': 'Offer',
+        price: app.pricing === 'Paid' ? undefined : '0',
+        priceCurrency: 'USD',
+      },
+      ...(rev && typeof rev.averageRating === 'number' && rev.totalRatings > 0
+        ? {
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: rev.averageRating,
+              bestRating: 100,
+              worstRating: 0,
+              ratingCount: rev.totalRatings,
+            },
+          }
+        : {}),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -27,8 +76,17 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{app.name} — огляд, безпека, ліцензія | MeowLab Tech</title>
+    <title>{app.name} — огляд, безпека, ліцензія та відгуки | MeowLab Tech</title>
     <meta name="description" content={`${app.name}: ${app.uk.tagline} Країна: ${c.uk}. Ліцензія: ${app.license}.`} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="MeowLab Tech" />
+    <meta property="og:title" content={`${app.name} — огляд та безпека | MeowLab Tech`} />
+    <meta property="og:description" content={app.uk.tagline} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -54,12 +112,13 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
             <span>MeowLab</span>
           </a>
           <div class="g-eco-switcher" role="navigation" aria-label="MeowLab Ecosystem">
-            <a href="https://meowlab.fun/" class="g-eco-pill g-eco-mc mono" title="MeowLab (Minecraft)">
-              <span class="g-eco-dot-mc" aria-hidden="true"></span>
-              <span>MC</span>
-              <span style="opacity:.65;font-size:.68rem;">↗</span>
+            <a href="https://meowlab.fun/?from=tech" class="g-eco-pill g-eco-mc" title="MeowLab (Minecraft)">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:#f59e0b">
+                <path d="M8 1 14.5 4.5v7L8 15 1.5 11.5v-7L8 1zm0 1.7L3.2 5.2 8 7.8l4.8-2.6L8 2.7z" />
+              </svg>
+              <span>Minecraft</span>
             </a>
-            <span class="g-eco-pill is-active mono">
+            <span class="g-eco-pill is-active">
               <span class="g-dots" aria-hidden="true">
                 <i style="background:#4285F4;width:5px;height:5px;"></i>
                 <i style="background:#EA4335;width:5px;height:5px;"></i>
@@ -73,7 +132,6 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
         <div class="g-header-actions">
           <a href="/" class="g-icon-btn">← Усі програми</a>
           <button type="button" id="mlt-theme-btn" class="g-icon-btn" title="Toggle theme">◐</button>
-          <a href="https://meowlab.fun/" class="g-icon-btn">MeowLab ↗</a>
         </div>
       </div>
     </header>
@@ -90,13 +148,16 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
       <article class="g-detail-card">
         <div class="g-detail-hero">
           <div class="g-detail-id">
-            <div class="g-app-icon g-detail-icon" style={`border-color:${app.accentColor}44`}>
-              <img src={faviconUrl} alt={app.name} width="40" height="40" />
+            <div class="g-app-icon g-detail-icon">
+              <img src={iconSrc} alt={`${app.name} icon`} width="44" height="44" />
             </div>
             <div>
               <h1 style="margin:0 0 0.25rem;font-size:clamp(1.4rem,3vw,1.95rem);font-weight:800;">{app.name}</h1>
-              <div style="color:var(--ink-secondary);font-size:0.9rem;">
-                {app.developer} · {c.flag} {c.uk} ({app.country})
+              <div style="color:var(--ink-secondary);font-size:0.9rem;display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                <span>{app.developer}</span>
+                <span>·</span>
+                <span class="flag-ico" set:html={FLAG_SVGS[app.country] || FLAG_SVGS.INT}></span>
+                <span>{c.uk} ({app.country})</span>
               </div>
             </div>
           </div>
@@ -119,6 +180,9 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
           </span>
           <span class="g-badge price mono">{app.pricing}</span>
           <span class="g-badge closed mono">{app.license}</span>
+          {rev && typeof rev.averageRating === 'number' && (
+            <span class="g-badge rating mono">★ {rev.averageRating}/100 ({rev.totalRatings})</span>
+          )}
         </div>
 
         <p style="margin:0;font-size:0.98rem;color:var(--ink);line-height:1.65;">{app.uk.description}</p>
@@ -132,7 +196,10 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
         <div class="g-spec-grid">
           <div class="g-spec-box">
             <span class="g-spec-k mono">Країна походження</span>
-            <span class="g-spec-v">{c.flag} {c.uk} ({app.country})</span>
+            <span class="g-spec-v">
+              <span class="flag-ico" set:html={FLAG_SVGS[app.country] || FLAG_SVGS.INT}></span>
+              <span>{c.uk} ({app.country})</span>
+            </span>
           </div>
           <div class="g-spec-box">
             <span class="g-spec-k mono">Ліцензія</span>
@@ -160,15 +227,65 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
         </div>
       </article>
 
+      <section class="g-reviews-section" aria-label="Community Reviews">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <h2 style="margin:0;font-size:1.1rem;font-weight:800;">Оцінки та коментарі спільноти (GitHub Issues)</h2>
+            <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--ink-secondary);">
+              Залиш оцінку <code>[rating](0-100)</code> та коментар у GitHub Issues — бот автоматично додасть їх на цю сторінку.
+            </p>
+          </div>
+          <a href={issueUrl} target="_blank" rel="noopener noreferrer" class="g-btn tonal" style="flex:0 0 auto;">Відкрити GitHub Issue ↗</a>
+        </div>
+
+        <div class="g-review-composer">
+          <div class="g-slider-row">
+            <label for="rev-score" style="font-size:0.84rem;font-weight:700;">Твоя оцінка:</label>
+            <input id="rev-score" type="range" min="0" max="100" value="90" class="g-slider" />
+            <span id="rev-score-val" class="g-score-pill mono">90 / 100</span>
+          </div>
+          <textarea id="rev-text" class="g-textarea" placeholder="Напиши свій чесний відгук про програму (плюси, мінуси, досвід використання)..."></textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.6rem;">
+            <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">Формат: текст + [rating](90)</span>
+            <button type="button" id="rev-submit-gh" class="g-btn filled" style="flex:0 0 auto;height:38px;padding:0 1.2rem;">
+              Написати відгук у GitHub Issues ↗
+            </button>
+          </div>
+        </div>
+
+        <div class="g-comment-list">
+          {rev && Array.isArray(rev.comments) && rev.comments.length > 0 ? (
+            rev.comments.map((cm: any) => (
+              <div class="g-comment-card">
+                <div class="g-comment-head">
+                  <strong>@{cm.author}</strong>
+                  <div style="display:flex;align-items:center;gap:0.5rem;">
+                    {typeof cm.rating === 'number' && <span class="g-badge rating mono">★ {cm.rating}/100</span>}
+                    <span class="mono" style="color:var(--ink-muted);font-size:0.74rem;">{String(cm.date || '').slice(0, 10)}</span>
+                  </div>
+                </div>
+                <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);white-space:pre-line;">{cm.body}</p>
+              </div>
+            ))
+          ) : (
+            <div style="padding:1rem;text-align:center;color:var(--ink-muted);font-size:0.86rem;border:1px dashed var(--border);border-radius:12px;">
+              Поки що немає відгуків — будь першим і постав оцінку <strong>{app.name}</strong>!
+            </div>
+          )}
+        </div>
+      </section>
+
       {alternatives.length > 0 && (
         <section style="margin-top:2rem;">
           <h2 style="margin:0 0 0.85rem;font-size:1.05rem;font-weight:800;">Схожі програми в категорії «{catMeta?.uk}»</h2>
           <div class="g-related-grid">
             {alternatives.map((alt) => (
               <a href={`/app/${alt.slug}/`} class="g-card" style="text-decoration:none;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                <div style="display:flex;align-items:center;gap:0.65rem;">
+                  <div class="g-app-icon" style="width:36px;height:36px;padding:5px;">
+                    <img src={icons[alt.slug] || '/favicon.svg'} alt="" width="24" height="24" loading="lazy" />
+                  </div>
                   <strong style="color:var(--ink);font-size:0.94rem;">{alt.name}</strong>
-                  <span class={`g-badge ${alt.isOpenSource ? 'oss' : 'closed'}`}>{alt.isOpenSource ? 'OSS' : 'Closed'}</span>
                 </div>
                 <p style="margin:0;font-size:0.82rem;color:var(--ink-secondary);">{alt.uk.tagline}</p>
               </a>
@@ -178,11 +295,43 @@ const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.sl
       )}
     </main>
 
-    <script is:inline>
+    <footer class="g-footer">
+      <div class="g-footer-inner">
+        <div><strong>MeowLab Tech</strong> · GPL-3.0</div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="/">Каталог</a>
+          <a href="/privacy/">Конфіденційність</a>
+          <a href="/terms/">Умови використання</a>
+          <a href="https://meowlab.fun/?from=tech">MeowLab (Minecraft)</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ issueBaseUrl: issueUrl, appName: app.name, appCat: app.category, hasExistingIssue: Boolean(rev?.issueNumber) }}>
       document.getElementById('mlt-theme-btn')?.addEventListener('click', () => {
         const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', cur);
         try { localStorage.setItem('mlt_theme', cur); } catch (_) {}
+      });
+
+      const slider = document.getElementById('rev-score');
+      const scoreVal = document.getElementById('rev-score-val');
+      const textEl = document.getElementById('rev-text');
+      slider?.addEventListener('input', () => {
+        if (scoreVal) scoreVal.textContent = `${slider.value} / 100`;
+      });
+
+      document.getElementById('rev-submit-gh')?.addEventListener('click', () => {
+        const score = slider ? slider.value : '90';
+        const txt = (textEl?.value || '').trim() || `Чудова програма ${appName}!`;
+        const body = `${txt}\n\n[rating](${score})`;
+        if (hasExistingIssue) {
+          try { navigator.clipboard?.writeText(body); } catch (_) {}
+          window.open(issueBaseUrl, '_blank', 'noopener,noreferrer');
+        } else {
+          const url = `https://github.com/BANSAFAn/meowlab-tech/issues/new?title=${encodeURIComponent(`${appCat}: ${appName}`)}&labels=${encodeURIComponent(`💬 review,${appCat}`)}&body=${encodeURIComponent(body)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
       });
     </script>
   </body>

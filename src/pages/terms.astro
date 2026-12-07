@@ -1,0 +1,64 @@
+---
+import '../styles/tech.css';
+const siteOrigin = Astro.site?.origin || 'https://tech.meowlab.fun';
+const canonicalUrl = `${siteOrigin}/terms/`;
+---
+
+<!doctype html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Умови використання (Terms of Use) | MeowLab Tech</title>
+    <meta name="description" content="Умови використання каталогу MeowLab Tech, відмова від відповідальності та правила публікації відгуків." />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script is:inline>
+      try {
+        const s = localStorage.getItem('mlt_theme');
+        const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <header class="g-header">
+      <div class="g-header-inner">
+        <a href="/" class="g-brand">
+          <img src="/favicon.svg" alt="MeowLab Tech" width="30" height="30" />
+          <span>MeowLab Tech</span>
+        </a>
+        <div class="g-header-actions">
+          <a href="/" class="g-icon-btn">← Каталог</a>
+          <a href="/privacy/" class="g-icon-btn">Конфіденційність</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="g-detail-wrap">
+      <article class="g-detail-card">
+        <span class="mono" style="font-size:0.75rem;font-weight:700;color:var(--blue);">LEGAL // TERMS OF USE</span>
+        <h1 style="margin:0;font-size:clamp(1.45rem,3vw,2rem);font-weight:800;">Умови використання (Terms of Use)</h1>
+        <p class="mono" style="margin:0;font-size:0.78rem;color:var(--ink-muted);">Останнє оновлення: 2026-12-07 · Ліцензія сайту: GPL-3.0</p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">1. Інформаційний характер каталогу</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          MeowLab Tech є незалежним інформаційним каталогом із посиланнями виключно на офіційні сайти та репозиторії розробників. Ми не розміщуємо інсталятори сторонніх програм на власних серверах.
+        </p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">2. Торговельні марки</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Усі назви програм, логотипи та торговельні марки належать їхнім відповідним власникам і використовуються виключно для ідентифікації програмного забезпечення в каталозі.
+        </p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">3. Правила відгуків та заявок</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Заборонено публікувати спам, посилання на піратське чи шкідливе ПЗ, образи або накручені оцінки. Порушники можуть бути приховані з каталогу відгуків.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

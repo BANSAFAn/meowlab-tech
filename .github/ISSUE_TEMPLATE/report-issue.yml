@@ -1,0 +1,30 @@
+name: "⚠️ Поскаржитись на програму / Report Issue"
+description: "Повідомити про вірус, небезпечне оновлення, бите посилання або неточність"
+title: "[report] Назва програми"
+labels: ["🚨 safety-report"]
+body:
+  - type: input
+    id: app_name
+    attributes:
+      label: Назва програми / App Name
+      placeholder: "Наприклад: Example App"
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Причина / Reason
+      options:
+        - "Malware / Adware / Telemetry warning"
+        - "Broken official download link"
+        - "Incorrect license / country / open-source status"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Деталі та докази / Details & Evidence
+      placeholder: "Додайте посилання на VirusTotal, GitHub Issue, статтю або детальний опис..."
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🌐 Відкрити каталог MeowLab Tech
+    url: https://tech.meowlab.fun/
+    about: Повернутися на сайт каталогу програм
+  - name: 🎮 Основний MeowLab (Minecraft)
+    url: https://meowlab.fun/
+    about: Каталог лаунчерів, модів та серверів Minecraft

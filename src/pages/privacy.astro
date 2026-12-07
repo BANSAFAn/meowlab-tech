@@ -1,0 +1,75 @@
+---
+import '../styles/tech.css';
+const siteOrigin = Astro.site?.origin || 'https://tech.meowlab.fun';
+const canonicalUrl = `${siteOrigin}/privacy/`;
+---
+
+<!doctype html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Політика конфіденційності (Privacy Policy) | MeowLab Tech</title>
+    <meta name="description" content="Політика конфіденційності та приватності MeowLab Tech: використання localStorage, GitHub Issues для відгуків, Cloudflare і захист персональних даних." />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script is:inline>
+      try {
+        const s = localStorage.getItem('mlt_theme');
+        const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <header class="g-header">
+      <div class="g-header-inner">
+        <a href="/" class="g-brand">
+          <img src="/favicon.svg" alt="MeowLab Tech" width="30" height="30" />
+          <span>MeowLab Tech</span>
+        </a>
+        <div class="g-header-actions">
+          <a href="/" class="g-icon-btn">← Каталог</a>
+          <a href="/terms/" class="g-icon-btn">Умови</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="g-detail-wrap">
+      <article class="g-detail-card">
+        <span class="mono" style="font-size:0.75rem;font-weight:700;color:var(--blue);">LEGAL // PRIVACY POLICY</span>
+        <h1 style="margin:0;font-size:clamp(1.45rem,3vw,2rem);font-weight:800;">Політика конфіденційності та приватності</h1>
+        <p class="mono" style="margin:0;font-size:0.78rem;color:var(--ink-muted);">Останнє оновлення: 2026-12-07 · https://tech.meowlab.fun</p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">1. Які дані ми НЕ збираємо</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          <strong>MeowLab Tech</strong> не вимагає реєстрації, не створює особистих акаунтів, не продає дані третім особам і не відстежує ваші дії між сайтами.
+          <em>(English: MeowLab Tech requires no account, never sells user data, and runs no invasive cross-site trackers.)</em>
+        </p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">2. Локальне сховище браузера (localStorage)</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Лише у вашому браузері зберігаються дві технічні настройки: обрана тема оформлення (світла/темна) та обрана мова інтерфейсу (`UK, EN, DE, PL, FR, ES, CS`). Ці дані не передаються на наші сервери.
+        </p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">3. Коментарі та оцінки через GitHub Issues</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Відгуки, оцінки <code>[rating](0-100)</code> та заявки на додавання програм публікуються користувачами добровільно в публічному репозиторії <a href="https://github.com/BANSAFAn/meowlab-tech" target="_blank" rel="noopener noreferrer">BANSAFAn/meowlab-tech</a> на умовах Політики конфіденційності GitHub.
+        </p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">4. Хостинг (Cloudflare) та можливі рекламні партнери</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Сайт працює на інфраструктурі Cloudflare, яка обробляє стандартні технічні метадані запитів (IP, країна, User-Agent) для захисту від DDoS та кешування. У разі підключення Google AdSense сторонні файли cookie можуть використовуватися для показу оголошень; ви завжди можете вимкнути персоналізацію в <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Налаштуваннях реклами Google</a>.
+        </p>
+
+        <h2 style="margin:0.5rem 0 0;font-size:1.08rem;">5. Контакти</h2>
+        <p style="margin:0;color:var(--ink-secondary);">
+          Email: <a href="mailto:baneronetwo@memeware.net">baneronetwo@memeware.net</a> · GitHub: <a href="https://github.com/BANSAFAn/meowlab-tech/issues" target="_blank" rel="noopener noreferrer">BANSAFAn/meowlab-tech</a>
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

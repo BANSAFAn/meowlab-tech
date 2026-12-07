@@ -7,6 +7,8 @@ export const GET: APIRoute = ({ site, url }) => {
 
   const urls = [
     { loc: `${origin}/`, priority: '1.0' },
+    { loc: `${origin}/privacy/`, priority: '0.5' },
+    { loc: `${origin}/terms/`, priority: '0.5' },
     ...TECH_APPS.map((a) => ({ loc: `${origin}/app/${a.slug}/`, priority: '0.85' })),
   ];
 
@@ -17,6 +19,7 @@ ${urls
     (u) => `  <url>
     <loc>${u.loc}</loc>
     <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>${u.priority}</priority>
   </url>`
   )
