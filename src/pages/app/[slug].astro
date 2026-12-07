@@ -1,0 +1,189 @@
+---
+import { TECH_APPS } from '../../data/apps';
+import { CATEGORIES, COUNTRIES, type TechApp } from '../../data/types';
+import '../../styles/tech.css';
+
+export function getStaticPaths() {
+  return TECH_APPS.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+}
+
+interface Props {
+  app: TechApp;
+}
+
+const { app } = Astro.props;
+const c = COUNTRIES[app.country] || { uk: app.country, en: app.country, flag: '🌐' };
+const catMeta = CATEGORIES.find((x) => x.id === app.category);
+const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.faviconDomain)}&sz=128`;
+const alternatives = TECH_APPS.filter((x) => x.category === app.category && x.slug !== app.slug).slice(0, 3);
+---
+
+<!doctype html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{app.name} — огляд, безпека, ліцензія | MeowLab Tech</title>
+    <meta name="description" content={`${app.name}: ${app.uk.tagline} Країна: ${c.uk}. Ліцензія: ${app.license}.`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('mlt_theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="g-header">
+      <div class="g-header-inner">
+        <div class="g-brand-group">
+          <a href="/" class="g-brand">
+            <img src="/favicon.svg" alt="MeowLab Tech" width="30" height="30" />
+            <span>MeowLab</span>
+          </a>
+          <div class="g-eco-switcher" role="navigation" aria-label="MeowLab Ecosystem">
+            <a href="https://meowlab.fun/" class="g-eco-pill g-eco-mc mono" title="MeowLab (Minecraft)">
+              <span class="g-eco-dot-mc" aria-hidden="true"></span>
+              <span>MC</span>
+              <span style="opacity:.65;font-size:.68rem;">↗</span>
+            </a>
+            <span class="g-eco-pill is-active mono">
+              <span class="g-dots" aria-hidden="true">
+                <i style="background:#4285F4;width:5px;height:5px;"></i>
+                <i style="background:#EA4335;width:5px;height:5px;"></i>
+                <i style="background:#FBBC04;width:5px;height:5px;"></i>
+                <i style="background:#34A853;width:5px;height:5px;"></i>
+              </span>
+              <span>Tech</span>
+            </span>
+          </div>
+        </div>
+        <div class="g-header-actions">
+          <a href="/" class="g-icon-btn">← Усі програми</a>
+          <button type="button" id="mlt-theme-btn" class="g-icon-btn" title="Toggle theme">◐</button>
+          <a href="https://meowlab.fun/" class="g-icon-btn">MeowLab ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="g-detail-wrap">
+      <nav class="g-breadcrumb mono" aria-label="Breadcrumb">
+        <a href="/">MeowLab Tech</a>
+        <span>/</span>
+        <span>{catMeta?.uk || app.category}</span>
+        <span>/</span>
+        <span>{app.name}</span>
+      </nav>
+
+      <article class="g-detail-card">
+        <div class="g-detail-hero">
+          <div class="g-detail-id">
+            <div class="g-app-icon g-detail-icon" style={`border-color:${app.accentColor}44`}>
+              <img src={faviconUrl} alt={app.name} width="40" height="40" />
+            </div>
+            <div>
+              <h1 style="margin:0 0 0.25rem;font-size:clamp(1.4rem,3vw,1.95rem);font-weight:800;">{app.name}</h1>
+              <div style="color:var(--ink-secondary);font-size:0.9rem;">
+                {app.developer} · {c.flag} {c.uk} ({app.country})
+              </div>
+            </div>
+          </div>
+
+          <div class="g-detail-actions">
+            <a href={app.downloadUrl} target="_blank" rel="noopener noreferrer" class="g-btn filled">Завантажити офіційно ↗</a>
+            <a href={app.website} target="_blank" rel="noopener noreferrer" class="g-btn">Офіційний сайт ↗</a>
+            {app.sourceUrl && (
+              <a href={app.sourceUrl} target="_blank" rel="noopener noreferrer" class="g-btn tonal">Вихідний код ↗</a>
+            )}
+          </div>
+        </div>
+
+        <div class="g-badges">
+          <span class={`g-badge ${app.isOpenSource ? 'oss' : 'closed'}`}>
+            {app.isOpenSource ? '● Open Source' : '○ Closed Source'}
+          </span>
+          <span class={`g-badge ${app.safety === 'safe' ? 'safe' : 'caution'}`}>
+            {app.safety === 'safe' ? '✓ Безпечний' : '⚠ Є нюанси приватності / телеметрії'}
+          </span>
+          <span class="g-badge price mono">{app.pricing}</span>
+          <span class="g-badge closed mono">{app.license}</span>
+        </div>
+
+        <p style="margin:0;font-size:0.98rem;color:var(--ink);line-height:1.65;">{app.uk.description}</p>
+        <p style="margin:0;font-size:0.88rem;color:var(--ink-muted);line-height:1.6;"><em>EN:</em> {app.en.description}</p>
+
+        <div class={`g-safety-box ${app.safety === 'caution' ? 'is-caution' : ''}`}>
+          <strong style="display:block;margin-bottom:4px;">Оцінка безпеки та приватності</strong>
+          {app.uk.safetyNote}
+        </div>
+
+        <div class="g-spec-grid">
+          <div class="g-spec-box">
+            <span class="g-spec-k mono">Країна походження</span>
+            <span class="g-spec-v">{c.flag} {c.uk} ({app.country})</span>
+          </div>
+          <div class="g-spec-box">
+            <span class="g-spec-k mono">Ліцензія</span>
+            <span class="g-spec-v mono">{app.license}</span>
+          </div>
+          <div class="g-spec-box">
+            <span class="g-spec-k mono">Вихідний код</span>
+            <span class="g-spec-v">{app.isOpenSource ? 'Відкритий (Open Source)' : 'Закритий (Proprietary)'}</span>
+          </div>
+          <div class="g-spec-box">
+            <span class="g-spec-k mono">Платформи</span>
+            <span class="g-spec-v">{app.platforms.join(', ')}</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="margin:0 0 0.5rem;font-size:1rem;font-weight:800;">Ключові особливості</h2>
+          <ul class="g-highlights">
+            {app.uk.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </div>
+
+        <div class="g-card-platforms">
+          {app.tags.map((t) => <span class="g-plat mono">#{t}</span>)}
+        </div>
+      </article>
+
+      {alternatives.length > 0 && (
+        <section style="margin-top:2rem;">
+          <h2 style="margin:0 0 0.85rem;font-size:1.05rem;font-weight:800;">Схожі програми в категорії «{catMeta?.uk}»</h2>
+          <div class="g-related-grid">
+            {alternatives.map((alt) => (
+              <a href={`/app/${alt.slug}/`} class="g-card" style="text-decoration:none;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                  <strong style="color:var(--ink);font-size:0.94rem;">{alt.name}</strong>
+                  <span class={`g-badge ${alt.isOpenSource ? 'oss' : 'closed'}`}>{alt.isOpenSource ? 'OSS' : 'Closed'}</span>
+                </div>
+                <p style="margin:0;font-size:0.82rem;color:var(--ink-secondary);">{alt.uk.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+
+    <script is:inline>
+      document.getElementById('mlt-theme-btn')?.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', cur);
+        try { localStorage.setItem('mlt_theme', cur); } catch (_) {}
+      });
+    </script>
+  </body>
+</html>

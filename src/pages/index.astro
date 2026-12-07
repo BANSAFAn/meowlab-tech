@@ -1,0 +1,649 @@
+---
+import { TECH_APPS } from '../data/apps';
+import { CATEGORIES, COUNTRIES } from '../data/types';
+import '../styles/tech.css';
+
+const totalApps = TECH_APPS.length;
+const openSourceCount = TECH_APPS.filter((a) => a.isOpenSource).length;
+const safeCount = TECH_APPS.filter((a) => a.safety === 'safe').length;
+const uniqueCountries = Array.from(new Set(TECH_APPS.map((a) => a.country))).sort();
+const allPlatforms = ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Web'];
+---
+
+<!doctype html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>MeowLab Tech — Каталог програм, браузерів, софту та утиліт</title>
+    <meta
+      name="description"
+      content="Відкритий технічний каталог перевіреного софту від MeowLab: браузери, відео- та аудіоредактори, месенджери, редактори коду та системні утиліти з країною походження, статусом відкритого коду й оцінкою безпеки."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('mlt_theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="g-header">
+      <div class="g-header-inner">
+        <div class="g-brand-group">
+          <a href="/" class="g-brand">
+            <img src="/favicon.svg" alt="MeowLab Tech" width="30" height="30" />
+            <span>MeowLab</span>
+          </a>
+          <div class="g-eco-switcher" role="navigation" aria-label="MeowLab Ecosystem">
+            <a href="https://meowlab.fun/" class="g-eco-pill g-eco-mc mono" data-eco-jump="mc" title="MeowLab (Minecraft)">
+              <span class="g-eco-dot-mc" aria-hidden="true"></span>
+              <span>MC</span>
+              <span style="opacity:.65;font-size:.68rem;">↗</span>
+            </a>
+            <span class="g-eco-pill is-active mono">
+              <span class="g-dots" aria-hidden="true">
+                <i style="background:#4285F4;width:5px;height:5px;"></i>
+                <i style="background:#EA4335;width:5px;height:5px;"></i>
+                <i style="background:#FBBC04;width:5px;height:5px;"></i>
+                <i style="background:#34A853;width:5px;height:5px;"></i>
+              </span>
+              <span>Tech</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="g-search-wrap">
+          <span class="g-search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input
+            id="mlt-search"
+            type="search"
+            class="g-search-input"
+            placeholder="Пошук програм, тегів, ліцензій, країн…"
+            autocomplete="off"
+          />
+          <span class="g-search-kbd mono">/</span>
+        </div>
+
+        <div class="g-header-actions">
+          <button type="button" id="mlt-lang-btn" class="g-icon-btn mono" title="Switch language">UK / EN</button>
+          <button type="button" id="mlt-theme-btn" class="g-icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+          <a href="https://meowlab.fun/" class="g-icon-btn">MeowLab ↗</a>
+          <a href="https://github.com/BANSAFAn/meowlab-tech" target="_blank" rel="noopener noreferrer" class="g-icon-btn primary">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="g-hero">
+      <div class="g-hero-card">
+        <div class="g-hero-copy">
+          <div class="g-hero-eyebrow mono">
+            <span class="g-dots" aria-hidden="true">
+              <i style="background:#4285F4"></i>
+              <i style="background:#EA4335"></i>
+              <i style="background:#FBBC04"></i>
+              <i style="background:#34A853"></i>
+            </span>
+            <span data-i18n="eyebrow">OPEN SOFTWARE DIRECTORY // MEOWLAB TECH</span>
+          </div>
+          <h1 class="g-hero-title" data-i18n="heroTitle">Перевірені програми, браузери, софт і утиліти</h1>
+          <p class="g-hero-sub" data-i18n="heroSub">
+            Прозорий технічний каталог із країною походження, відкритістю коду, ліцензією, перевіркою безпеки та прямими офіційними посиланнями.
+          </p>
+        </div>
+
+        <div class="g-hero-stats">
+          <div class="g-stat">
+            <b class="mono">{totalApps}</b>
+            <span data-i18n="statTotal">Програм</span>
+          </div>
+          <div class="g-stat">
+            <b class="mono" style="color:var(--green)">{openSourceCount}</b>
+            <span>Open Source</span>
+          </div>
+          <div class="g-stat">
+            <b class="mono" style="color:var(--blue)">{safeCount}</b>
+            <span data-i18n="statSafe">Безпечних</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="g-cat-bar" aria-label="Categories">
+      <button type="button" class="g-cat-pill is-active" data-cat="all">
+        <span data-i18n="catAll">Усі програми</span>
+        <span class="g-cat-count mono">{totalApps}</span>
+      </button>
+      {
+        CATEGORIES.map((cat) => {
+          const count = TECH_APPS.filter((a) => a.category === cat.id).length;
+          return (
+            <button type="button" class="g-cat-pill" data-cat={cat.id}>
+              <span data-cat-label-uk={cat.uk} data-cat-label-en={cat.en}>{cat.uk}</span>
+              <span class="g-cat-count mono">{count}</span>
+            </button>
+          );
+        })
+      }
+    </nav>
+
+    <main class="g-workspace">
+      <aside id="mlt-rail" class="g-rail" aria-label="Filters">
+        <div class="g-rail-head">
+          <span class="g-rail-title mono" data-i18n="filtersTitle">Фільтри</span>
+          <button type="button" id="mlt-reset" class="g-reset-btn" data-i18n="resetBtn">Скинути</button>
+        </div>
+
+        <div class="g-filter-group">
+          <span class="g-filter-label" data-i18n="filterSource">Вихідний код</span>
+          <div class="g-chip-group" data-filter-group="oss">
+            <button type="button" class="g-chip is-active" data-val="all" data-i18n="optAll">Усі</button>
+            <button type="button" class="g-chip" data-val="open">Open Source</button>
+            <button type="button" class="g-chip" data-val="closed" data-i18n="optClosed">Закритий</button>
+          </div>
+        </div>
+
+        <div class="g-filter-group">
+          <span class="g-filter-label" data-i18n="filterSafety">Безпека та приватність</span>
+          <div class="g-chip-group" data-filter-group="safety">
+            <button type="button" class="g-chip is-active" data-val="all" data-i18n="optAll">Усі</button>
+            <button type="button" class="g-chip" data-val="safe" data-i18n="optSafe">Безпечні</button>
+            <button type="button" class="g-chip" data-val="caution" data-i18n="optCaution">З нюансами</button>
+          </div>
+        </div>
+
+        <div class="g-filter-group">
+          <span class="g-filter-label" data-i18n="filterPlatform">Платформа</span>
+          <div class="g-chip-group" data-filter-group="platform">
+            <button type="button" class="g-chip is-active" data-val="all" data-i18n="optAll">Усі</button>
+            {allPlatforms.map((pl) => <button type="button" class="g-chip" data-val={pl.toLowerCase()}>{pl}</button>)}
+          </div>
+        </div>
+
+        <div class="g-filter-group">
+          <label for="mlt-country" class="g-filter-label" data-i18n="filterCountry">Країна походження</label>
+          <select id="mlt-country" class="g-select">
+            <option value="all" data-i18n="optAllCountries">Усі країни</option>
+            {
+              uniqueCountries.map((code) => {
+                const c = COUNTRIES[code] || { uk: code, en: code, flag: '🌐' };
+                return <option value={code}>{c.flag} {c.uk} ({code})</option>;
+              })
+            }
+          </select>
+        </div>
+      </aside>
+
+      <section>
+        <div class="g-toolbar">
+          <div class="g-results-meta">
+            <span data-i18n="shownLabel">Показано:</span> <strong id="mlt-count" class="mono">{totalApps}</strong> / {totalApps}
+          </div>
+          <div class="g-toolbar-right">
+            <button type="button" id="mlt-mobile-filters" class="g-icon-btn g-mobile-filter-toggle" data-i18n="filtersTitle">Фільтри</button>
+            <select id="mlt-sort" class="g-select" style="width:auto;" aria-label="Sort">
+              <option value="default" data-i18n="sortDefault">За замовчуванням</option>
+              <option value="name" data-i18n="sortName">Назва (A–Z)</option>
+              <option value="oss" data-i18n="sortOss">Спочатку Open Source</option>
+              <option value="safe" data-i18n="sortSafe">Спочатку безпечні</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="mlt-grid" class="g-grid">
+          {
+            TECH_APPS.map((app) => {
+              const c = COUNTRIES[app.country] || { uk: app.country, en: app.country, flag: '🌐' };
+              const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.faviconDomain)}&sz=128`;
+              const searchBlob = `${app.name} ${app.developer} ${app.category} ${app.license} ${app.country} ${c.uk} ${c.en} ${app.tags.join(' ')} ${app.platforms.join(' ')} ${app.uk.tagline} ${app.en.tagline}`.toLowerCase();
+              return (
+                <article
+                  class="g-card"
+                  data-slug={app.slug}
+                  data-cat={app.category}
+                  data-oss={app.isOpenSource ? 'open' : 'closed'}
+                  data-safety={app.safety}
+                  data-country={app.country}
+                  data-platforms={app.platforms.map((p) => p.toLowerCase()).join(',')}
+                  data-name={app.name.toLowerCase()}
+                  data-search={searchBlob}
+                >
+                  <div class="g-card-top">
+                    <div class="g-app-icon" style={`border-color:${app.accentColor}33`}>
+                      <img
+                        src={faviconUrl}
+                        alt={app.name}
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                      />
+                      <span class="g-app-monogram" style={`background:${app.accentColor}`}>{app.name.slice(0, 2).toUpperCase()}</span>
+                    </div>
+                    <div class="g-card-head-text">
+                      <div class="g-card-title-row">
+                        <h2 class="g-card-name" title={app.name}>{app.name}</h2>
+                        <span class="g-country-pill mono" title={`${c.uk} / ${c.en}`}>{c.flag} {app.country}</span>
+                      </div>
+                      <div class="g-card-dev">{app.developer}</div>
+                    </div>
+                  </div>
+
+                  <div class="g-badges">
+                    <span class={`g-badge ${app.isOpenSource ? 'oss' : 'closed'}`}>
+                      {app.isOpenSource ? '● Open Source' : '○ Closed'}
+                    </span>
+                    <span class={`g-badge ${app.safety === 'safe' ? 'safe' : 'caution'}`} data-safety-badge={app.safety}>
+                      {app.safety === 'safe' ? '✓ Безпечний' : '⚠ Є нюанси'}
+                    </span>
+                    <span class="g-badge price mono">{app.pricing}</span>
+                  </div>
+
+                  <p class="g-card-desc" data-uk={app.uk.tagline} data-en={app.en.tagline}>{app.uk.tagline}</p>
+
+                  <div class="g-card-platforms">
+                    {app.platforms.map((pl) => <span class="g-plat mono">{pl}</span>)}
+                  </div>
+
+                  <div class="g-card-tags">
+                    {app.tags.slice(0, 4).map((tag) => (
+                      <button type="button" class="g-tag mono" data-tag-click={tag}>#{tag}</button>
+                    ))}
+                  </div>
+
+                  <div class="g-card-foot">
+                    <button type="button" class="g-btn tonal" data-inspect={app.slug} data-i18n="btnInspect">Огляд</button>
+                    <a href={`/app/${app.slug}/`} class="g-btn" data-i18n="btnPage">Сторінка</a>
+                    <a href={app.downloadUrl} target="_blank" rel="noopener noreferrer" class="g-btn filled" title={app.downloadUrl}>↗</a>
+                  </div>
+                </article>
+              );
+            })
+          }
+          <div id="mlt-empty" class="g-empty" hidden>
+            <strong data-i18n="emptyTitle">Нічого не знайдено</strong>
+            <p data-i18n="emptySub">Спробуйте змінити пошуковий запит або скинути фільтри.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="mlt-drawer-backdrop" class="g-drawer-backdrop" aria-hidden="true">
+      <div class="g-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="g-drawer-head">
+          <div style="display:flex;align-items:center;gap:0.65rem;min-width:0;">
+            <div id="drawer-icon" class="g-app-icon" style="width:36px;height:36px;"></div>
+            <div style="min-width:0;">
+              <h2 id="drawer-title" style="margin:0;font-size:1.05rem;font-weight:800;"></h2>
+              <div id="drawer-dev" style="font-size:0.78rem;color:var(--ink-muted);"></div>
+            </div>
+          </div>
+          <button type="button" id="drawer-close" class="g-icon-btn" aria-label="Close">✕</button>
+        </div>
+        <div id="drawer-body" class="g-drawer-body"></div>
+      </div>
+    </div>
+
+    <footer class="g-footer">
+      <div class="g-footer-inner">
+        <div>
+          <strong>MeowLab Tech</strong> · <span data-i18n="footerNote">Незалежний технічний каталог перевіреного ПЗ (GPL-3.0)</span>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="https://meowlab.fun/">MeowLab (Minecraft)</a>
+          <a href="https://github.com/BANSAFAn/meowlab-tech" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/BANSAFAn/meowlab-tech/issues" target="_blank" rel="noopener noreferrer" data-i18n="footerSuggest">Запропонувати програму</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ appsData: TECH_APPS, countriesMap: COUNTRIES }}>
+      (function () {
+        const I18N = {
+          uk: {
+            eyebrow: 'ВІДКРИТИЙ КАТАЛОГ СОФТУ // MEOWLAB TECH',
+            heroTitle: 'Перевірені програми, браузери, софт і утиліти',
+            heroSub: 'Прозорий технічний каталог із країною походження, відкритістю коду, ліцензією, перевіркою безпеки та прямими офіційними посиланнями.',
+            statTotal: 'Програм',
+            statSafe: 'Безпечних',
+            catAll: 'Усі програми',
+            filtersTitle: 'Фільтри',
+            resetBtn: 'Скинути',
+            filterSource: 'Вихідний код',
+            filterSafety: 'Безпека та приватність',
+            filterPlatform: 'Платформа',
+            filterCountry: 'Країна походження',
+            optAll: 'Усі',
+            optClosed: 'Закритий',
+            optSafe: 'Безпечні',
+            optCaution: 'З нюансами',
+            optAllCountries: 'Усі країни',
+            shownLabel: 'Показано:',
+            sortDefault: 'За замовчуванням',
+            sortName: 'Назва (A–Z)',
+            sortOss: 'Спочатку Open Source',
+            sortSafe: 'Спочатку безпечні',
+            btnInspect: 'Огляд',
+            btnPage: 'Сторінка',
+            emptyTitle: 'Нічого не знайдено',
+            emptySub: 'Спробуйте змінити пошуковий запит або скинути фільтри.',
+            footerNote: 'Незалежний технічний каталог перевіреного ПЗ (GPL-3.0)',
+            footerSuggest: 'Запропонувати програму',
+            searchPlaceholder: 'Пошук програм, тегів, ліцензій, країн…',
+            safeBadge: '✓ Безпечний',
+            cautionBadge: '⚠ Є нюанси',
+            dCountry: 'Країна',
+            dLicense: 'Ліцензія',
+            dSource: 'Вихідний код',
+            dPrice: 'Модель',
+            dSafetyTitle: 'Оцінка безпеки та приватності',
+            dHighlights: 'Ключові переваги',
+            dDownload: 'Завантажити офіційно ↗',
+            dSite: 'Офіційний сайт ↗',
+            dRepo: 'Вихідний код ↗',
+            dFullPage: 'Повна сторінка →',
+            dOpen: 'Відкритий (Open Source)',
+            dClosed: 'Закритий (Proprietary)',
+          },
+          en: {
+            eyebrow: 'OPEN SOFTWARE DIRECTORY // MEOWLAB TECH',
+            heroTitle: 'Verified apps, browsers, creative software & utilities',
+            heroSub: 'Transparent technical catalog with country of origin, open-source status, license, safety notes, and official download links.',
+            statTotal: 'Programs',
+            statSafe: 'Safe',
+            catAll: 'All apps',
+            filtersTitle: 'Filters',
+            resetBtn: 'Reset',
+            filterSource: 'Source code',
+            filterSafety: 'Safety & privacy',
+            filterPlatform: 'Platform',
+            filterCountry: 'Country of origin',
+            optAll: 'All',
+            optClosed: 'Closed',
+            optSafe: 'Safe',
+            optCaution: 'Caution',
+            optAllCountries: 'All countries',
+            shownLabel: 'Showing:',
+            sortDefault: 'Default',
+            sortName: 'Name (A–Z)',
+            sortOss: 'Open Source first',
+            sortSafe: 'Safe first',
+            btnInspect: 'Inspect',
+            btnPage: 'Details',
+            emptyTitle: 'No matching programs',
+            emptySub: 'Try adjusting your search query or resetting filters.',
+            footerNote: 'Independent technical directory of verified software (GPL-3.0)',
+            footerSuggest: 'Suggest an app',
+            searchPlaceholder: 'Search apps, tags, licenses, countries…',
+            safeBadge: '✓ Safe',
+            cautionBadge: '⚠ Caution',
+            dCountry: 'Country',
+            dLicense: 'License',
+            dSource: 'Source Code',
+            dPrice: 'Pricing',
+            dSafetyTitle: 'Safety & Privacy Verdict',
+            dHighlights: 'Key Highlights',
+            dDownload: 'Official Download ↗',
+            dSite: 'Website ↗',
+            dRepo: 'Source Code ↗',
+            dFullPage: 'Full Page →',
+            dOpen: 'Open Source',
+            dClosed: 'Closed Source',
+          },
+        };
+
+        let lang = 'uk';
+        try {
+          const savedLang = localStorage.getItem('mlt_lang');
+          if (savedLang === 'en' || savedLang === 'uk') lang = savedLang;
+        } catch (_) {}
+
+        const state = { cat: 'all', oss: 'all', safety: 'all', platform: 'all', country: 'all', q: '', sort: 'default' };
+        const grid = document.getElementById('mlt-grid');
+        const cards = Array.from(grid.querySelectorAll('.g-card'));
+        const emptyEl = document.getElementById('mlt-empty');
+        const countEl = document.getElementById('mlt-count');
+        const searchEl = document.getElementById('mlt-search');
+        const countryEl = document.getElementById('mlt-country');
+        const sortEl = document.getElementById('mlt-sort');
+        const appBySlug = Object.fromEntries(appsData.map((a) => [a.slug, a]));
+
+        function applyLang() {
+          const dict = I18N[lang];
+          document.documentElement.lang = lang;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const k = el.getAttribute('data-i18n');
+            if (dict[k]) el.textContent = dict[k];
+          });
+          document.querySelectorAll('[data-cat-label-uk]').forEach((el) => {
+            el.textContent = lang === 'en' ? el.getAttribute('data-cat-label-en') : el.getAttribute('data-cat-label-uk');
+          });
+          document.querySelectorAll('.g-card-desc').forEach((el) => {
+            el.textContent = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-uk');
+          });
+          document.querySelectorAll('[data-safety-badge]').forEach((el) => {
+            const s = el.getAttribute('data-safety-badge');
+            el.textContent = s === 'safe' ? dict.safeBadge : dict.cautionBadge;
+          });
+          if (searchEl) searchEl.placeholder = dict.searchPlaceholder;
+          const langBtn = document.getElementById('mlt-lang-btn');
+          if (langBtn) langBtn.textContent = lang === 'uk' ? 'UK → EN' : 'EN → UK';
+        }
+
+        function applyFilters() {
+          const q = state.q.trim().toLowerCase();
+          let visible = [];
+          for (const card of cards) {
+            const okCat = state.cat === 'all' || card.dataset.cat === state.cat;
+            const okOss = state.oss === 'all' || card.dataset.oss === state.oss;
+            const okSafety = state.safety === 'all' || card.dataset.safety === state.safety;
+            const okCountry = state.country === 'all' || card.dataset.country === state.country;
+            const okPlat = state.platform === 'all' || (card.dataset.platforms || '').split(',').includes(state.platform);
+            const okQ = !q || (card.dataset.search || '').includes(q);
+            const show = okCat && okOss && okSafety && okCountry && okPlat && okQ;
+            card.style.display = show ? '' : 'none';
+            if (show) visible.push(card);
+          }
+
+          if (state.sort === 'name') {
+            visible.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+          } else if (state.sort === 'oss') {
+            visible.sort((a, b) => (b.dataset.oss === 'open' ? 1 : 0) - (a.dataset.oss === 'open' ? 1 : 0));
+          } else if (state.sort === 'safe') {
+            visible.sort((a, b) => (b.dataset.safety === 'safe' ? 1 : 0) - (a.dataset.safety === 'safe' ? 1 : 0));
+          } else {
+            visible.sort((a, b) => appsData.findIndex((x) => x.slug === a.dataset.slug) - appsData.findIndex((x) => x.slug === b.dataset.slug));
+          }
+
+          visible.forEach((c) => grid.insertBefore(c, emptyEl));
+          if (countEl) countEl.textContent = String(visible.length);
+          if (emptyEl) emptyEl.hidden = visible.length > 0;
+        }
+
+        document.querySelectorAll('.g-cat-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.g-cat-pill').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state.cat = btn.dataset.cat || 'all';
+            applyFilters();
+          });
+        });
+
+        document.querySelectorAll('[data-filter-group]').forEach((group) => {
+          const key = group.getAttribute('data-filter-group');
+          group.querySelectorAll('.g-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              group.querySelectorAll('.g-chip').forEach((c) => c.classList.remove('is-active'));
+              chip.classList.add('is-active');
+              state[key] = chip.dataset.val || 'all';
+              applyFilters();
+            });
+          });
+        });
+
+        searchEl?.addEventListener('input', () => {
+          state.q = searchEl.value;
+          applyFilters();
+        });
+
+        countryEl?.addEventListener('change', () => {
+          state.country = countryEl.value;
+          applyFilters();
+        });
+
+        sortEl?.addEventListener('change', () => {
+          state.sort = sortEl.value;
+          applyFilters();
+        });
+
+        document.querySelectorAll('[data-tag-click]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tag = btn.getAttribute('data-tag-click') || '';
+            if (searchEl) searchEl.value = tag;
+            state.q = tag;
+            applyFilters();
+          });
+        });
+
+        document.getElementById('mlt-reset')?.addEventListener('click', () => {
+          state.cat = 'all'; state.oss = 'all'; state.safety = 'all'; state.platform = 'all'; state.country = 'all'; state.q = ''; state.sort = 'default';
+          if (searchEl) searchEl.value = '';
+          if (countryEl) countryEl.value = 'all';
+          if (sortEl) sortEl.value = 'default';
+          document.querySelectorAll('.g-cat-pill').forEach((b) => b.classList.toggle('is-active', b.dataset.cat === 'all'));
+          document.querySelectorAll('[data-filter-group]').forEach((g) => {
+            g.querySelectorAll('.g-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.val === 'all'));
+          });
+          applyFilters();
+        });
+
+        document.getElementById('mlt-mobile-filters')?.addEventListener('click', () => {
+          document.getElementById('mlt-rail')?.classList.toggle('is-open');
+        });
+
+        document.getElementById('mlt-theme-btn')?.addEventListener('click', () => {
+          const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', cur);
+          try { localStorage.setItem('mlt_theme', cur); } catch (_) {}
+        });
+
+        document.getElementById('mlt-lang-btn')?.addEventListener('click', () => {
+          lang = lang === 'uk' ? 'en' : 'uk';
+          try { localStorage.setItem('mlt_lang', lang); } catch (_) {}
+          applyLang();
+        });
+
+        document.addEventListener('click', (e) => {
+          const link = e.target && e.target.closest ? e.target.closest('[data-eco-jump="mc"]') : null;
+          if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          const href = link.getAttribute('href') || 'https://meowlab.fun/';
+          let ov = document.getElementById('g-portal-overlay');
+          if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'g-portal-overlay';
+            ov.className = 'g-portal-overlay';
+            ov.innerHTML = '<div class="g-portal-badge"><span class="g-eco-dot-mc" style="width:9px;height:9px;"></span><span>MeowLab</span></div>';
+            document.body.appendChild(ov);
+          }
+          requestAnimationFrame(() => ov.classList.add('is-active'));
+          setTimeout(() => { window.location.href = href; }, 220);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === '/' && document.activeElement !== searchEl && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+            e.preventDefault();
+            searchEl?.focus();
+          } else if (e.key === 'Escape') {
+            closeDrawer();
+          }
+        });
+
+        // Inspector Drawer
+        const backdrop = document.getElementById('mlt-drawer-backdrop');
+        const drawerTitle = document.getElementById('drawer-title');
+        const drawerDev = document.getElementById('drawer-dev');
+        const drawerIcon = document.getElementById('drawer-icon');
+        const drawerBody = document.getElementById('drawer-body');
+
+        function esc(s) {
+          return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function openDrawer(slug) {
+          const app = appBySlug[slug];
+          if (!app) return;
+          const dict = I18N[lang];
+          const copy = lang === 'en' ? app.en : app.uk;
+          const c = countriesMap[app.country] || { uk: app.country, en: app.country, flag: '🌐' };
+          const fav = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.faviconDomain)}&sz=128`;
+
+          drawerTitle.textContent = app.name;
+          drawerDev.textContent = `${app.developer} · ${c.flag} ${lang === 'en' ? c.en : c.uk}`;
+          drawerIcon.innerHTML = `<img src="${esc(fav)}" alt="" width="24" height="24" />`;
+          drawerBody.innerHTML = `
+            <div class="g-badges">
+              <span class="g-badge ${app.isOpenSource ? 'oss' : 'closed'}">${app.isOpenSource ? '● Open Source' : '○ Closed'}</span>
+              <span class="g-badge ${app.safety === 'safe' ? 'safe' : 'caution'}">${app.safety === 'safe' ? dict.safeBadge : dict.cautionBadge}</span>
+              <span class="g-badge price mono">${esc(app.pricing)}</span>
+            </div>
+            <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${esc(copy.description)}</p>
+            <div class="g-safety-box ${app.safety === 'caution' ? 'is-caution' : ''}">
+              <strong style="display:block;margin-bottom:4px;">${esc(dict.dSafetyTitle)}</strong>
+              ${esc(copy.safetyNote)}
+            </div>
+            <div class="g-spec-grid">
+              <div class="g-spec-box"><span class="g-spec-k mono">${esc(dict.dCountry)}</span><span class="g-spec-v">${c.flag} ${esc(lang === 'en' ? c.en : c.uk)}</span></div>
+              <div class="g-spec-box"><span class="g-spec-k mono">${esc(dict.dLicense)}</span><span class="g-spec-v mono">${esc(app.license)}</span></div>
+              <div class="g-spec-box"><span class="g-spec-k mono">${esc(dict.dSource)}</span><span class="g-spec-v">${esc(app.isOpenSource ? dict.dOpen : dict.dClosed)}</span></div>
+              <div class="g-spec-box"><span class="g-spec-k mono">${esc(dict.dPrice)}</span><span class="g-spec-v">${esc(app.pricing)}</span></div>
+            </div>
+            <div>
+              <strong style="display:block;font-size:0.84rem;margin-bottom:0.45rem;">${esc(dict.dHighlights)}</strong>
+              <ul class="g-highlights">${copy.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+            </div>
+            <div class="g-card-platforms">${app.platforms.map((p) => `<span class="g-plat mono">${esc(p)}</span>`).join('')}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;padding-top:0.5rem;">
+              <a href="${esc(app.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="g-btn filled" style="flex:1 1 160px;height:38px;">${esc(dict.dDownload)}</a>
+              <a href="${esc(app.website)}" target="_blank" rel="noopener noreferrer" class="g-btn" style="flex:1 1 120px;height:38px;">${esc(dict.dSite)}</a>
+              ${app.sourceUrl ? `<a href="${esc(app.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="g-btn tonal" style="flex:1 1 130px;height:38px;">${esc(dict.dRepo)}</a>` : ''}
+              <a href="/app/${encodeURIComponent(app.slug)}/" class="g-btn" style="flex:1 1 100%;height:38px;">${esc(dict.dFullPage)}</a>
+            </div>
+          `;
+          backdrop.classList.add('is-open');
+          backdrop.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeDrawer() {
+          backdrop?.classList.remove('is-open');
+          backdrop?.setAttribute('aria-hidden', 'true');
+        }
+
+        document.querySelectorAll('[data-inspect]').forEach((btn) => {
+          btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-inspect')));
+        });
+        document.getElementById('drawer-close')?.addEventListener('click', closeDrawer);
+        backdrop?.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeDrawer();
+        });
+
+        applyLang();
+      })();
+    </script>
+  </body>
+</html>
