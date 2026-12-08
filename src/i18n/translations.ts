@@ -24,6 +24,8 @@ export const FLAG_SVGS: Record<string, string> = {
   AU: '<svg viewBox="0 0 14 10" width="16" height="11"><rect width="14" height="10" fill="#00008B"/><rect width="6" height="4.5" fill="#012169"/><path d="M0 0L6 4.5M6 0L0 4.5" stroke="#FFF" stroke-width=".9"/><path d="M3 0v4.5M0 2.25h6" stroke="#C8102E" stroke-width=".9"/><circle cx="10.5" cy="3" r=".7" fill="#FFF"/><circle cx="10.5" cy="7" r=".9" fill="#FFF"/></svg>',
   AE: '<svg viewBox="0 0 12 6" width="16" height="11"><rect width="12" height="2" fill="#00732F"/><rect y="2" width="12" height="2" fill="#FFF"/><rect y="4" width="12" height="2" fill="#111"/><rect width="3" height="6" fill="#FF0000"/></svg>',
   TW: '<svg viewBox="0 0 12 8" width="16" height="11"><rect width="12" height="8" fill="#FE0000"/><rect width="6" height="4" fill="#000095"/><circle cx="3" cy="2" r="1.1" fill="#FFF"/></svg>',
+  SE: '<svg viewBox="0 0 16 10" width="16" height="11"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg>',
+  IE: '<svg viewBox="0 0 3 2" width="16" height="11"><rect width="1" height="2" fill="#169B62"/><rect x="1" width="1" height="2" fill="#FFF"/><rect x="2" width="1" height="2" fill="#FF883E"/></svg>',
   INT: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><ellipse cx="8" cy="8" rx="3" ry="6.2"/><path d="M2 8h12"/></svg>',
 };
 
