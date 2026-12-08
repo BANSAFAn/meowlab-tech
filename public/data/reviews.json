@@ -1,4 +1,365 @@
 {
-  "updatedAt": "2026-12-08T06:38:58.034Z",
-  "apps": {}
+  "updatedAt": "2026-12-08T15:41:29.573Z",
+  "apps": {
+    "chrome": {
+      "issueNumber": 1,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "edge": {
+      "issueNumber": 2,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "firefox": {
+      "issueNumber": 3,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "safari": {
+      "issueNumber": 4,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "vivaldi": {
+      "issueNumber": 5,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "brave": {
+      "issueNumber": 6,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "zen-browser": {
+      "issueNumber": 7,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "audacity": {
+      "issueNumber": 8,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "davinci-resolve": {
+      "issueNumber": 9,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "adobe-premiere-pro": {
+      "issueNumber": 10,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "obs-studio": {
+      "issueNumber": 11,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "blender": {
+      "issueNumber": 12,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "gimp": {
+      "issueNumber": 13,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "krita": {
+      "issueNumber": 14,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "inkscape": {
+      "issueNumber": 15,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "vlc": {
+      "issueNumber": 16,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "handbrake": {
+      "issueNumber": 17,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "kdenlive": {
+      "issueNumber": 18,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "paint-net": {
+      "issueNumber": 19,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "sharex": {
+      "issueNumber": 20,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "telegram": {
+      "issueNumber": 21,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "discord": {
+      "issueNumber": 22,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "root": {
+      "issueNumber": 23,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "whatsapp": {
+      "issueNumber": 24,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "facebook": {
+      "issueNumber": 25,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "signal": {
+      "issueNumber": 26,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "element": {
+      "issueNumber": 27,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "x-twitter": {
+      "issueNumber": 28,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "reddit": {
+      "issueNumber": 29,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "zed": {
+      "issueNumber": 30,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "vscode": {
+      "issueNumber": 31,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "git": {
+      "issueNumber": 32,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "notepad-plus-plus": {
+      "issueNumber": 33,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "postman": {
+      "issueNumber": 34,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "bcuninstaller": {
+      "issueNumber": 35,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "webtorrent": {
+      "issueNumber": 36,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "qbittorrent": {
+      "issueNumber": 37,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "7-zip": {
+      "issueNumber": 38,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "everything": {
+      "issueNumber": 39,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "powertoys": {
+      "issueNumber": 40,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "opera": {
+      "issueNumber": 41,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "opera-gx": {
+      "issueNumber": 42,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "arc": {
+      "issueNumber": 43,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "librewolf": {
+      "issueNumber": 44,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "tor-browser": {
+      "issueNumber": 45,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "figma": {
+      "issueNumber": 46,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "aseprite": {
+      "issueNumber": 47,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "darktable": {
+      "issueNumber": 48,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "shotcut": {
+      "issueNumber": 49,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "spotify": {
+      "issueNumber": 50,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "mastodon": {
+      "issueNumber": 51,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "bluesky": {
+      "issueNumber": 52,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "teamspeak": {
+      "issueNumber": 53,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "docker": {
+      "issueNumber": 54,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "intellij-idea": {
+      "issueNumber": 55,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "neovim": {
+      "issueNumber": 56,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "bruno": {
+      "issueNumber": 57,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "bitwarden": {
+      "issueNumber": 58,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "keepassxc": {
+      "issueNumber": 59,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "rufus": {
+      "issueNumber": 60,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    }
+  }
 }
