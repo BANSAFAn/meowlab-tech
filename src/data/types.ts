@@ -86,5 +86,11 @@ export const COUNTRIES: Record<string, { uk: string; en: string; flag: string }>
   CZ: { uk: 'Чехія', en: 'Czechia', flag: '🇨🇿' },
   IE: { uk: 'Ірландія', en: 'Ireland', flag: '🇮🇪' },
   IN: { uk: 'Індія', en: 'India', flag: '🇮🇳' },
+  JP: { uk: 'Японія', en: 'Japan', flag: '🇯🇵' },
+  CA: { uk: 'Канада', en: 'Canada', flag: '🇨🇦' },
+  CH: { uk: 'Швейцарія', en: 'Switzerland', flag: '🇨🇭' },
+  SK: { uk: 'Словаччина', en: 'Slovakia', flag: '🇸🇰' },
+  BE: { uk: 'Бельгія', en: 'Belgium', flag: '🇧🇪' },
+  UA: { uk: 'Україна', en: 'Ukraine', flag: '🇺🇦' },
   INT: { uk: 'Міжнародний', en: 'International', flag: '🌐' },
 };

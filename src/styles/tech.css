@@ -1,4 +1,42 @@
+@font-face {
+  font-family: 'Blanknotes';
+  src: url('/fonts/BlanknotesRegular.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'e-Ukraine';
+  src: url('/fonts/e-Ukraine-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'e-Ukraine';
+  src: url('/fonts/e-Ukraine-Medium.otf') format('opentype');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'e-Ukraine';
+  src: url('/fonts/e-Ukraine-Bold.otf') format('opentype');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'e-UkraineHead';
+  src: url('/fonts/e-UkraineHead-Bold.otf') format('opentype');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --font-sans: 'Blanknotes', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Blanknotes', system-ui, sans-serif;
   --bg: #f6f8fc;
   --surface: #ffffff;
   --surface-2: #eff3f8;
@@ -55,14 +93,29 @@ html[data-theme="dark"] {
   box-sizing: border-box;
 }
 
+html[lang="uk"] {
+  --font-sans: 'e-Ukraine', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'e-UkraineHead', 'e-Ukraine', system-ui, sans-serif;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  font-style: normal;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+em, i {
+  font-style: normal;
 }
 
 .mono {
