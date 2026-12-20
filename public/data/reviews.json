@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T09:54:09.624Z",
+  "updatedAt": "2026-12-20T10:13:18.321Z",
   "apps": {
     "chrome": {
       "issueNumber": 1,
@@ -357,6 +357,126 @@
     },
     "rufus": {
       "issueNumber": 60,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "mullvad-browser": {
+      "issueNumber": 61,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "floorp": {
+      "issueNumber": 62,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "waterfox": {
+      "issueNumber": 63,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "mpv": {
+      "issueNumber": 64,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "foobar2000": {
+      "issueNumber": 65,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "fl-studio": {
+      "issueNumber": 66,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "lmms": {
+      "issueNumber": 67,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "photopea": {
+      "issueNumber": 68,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "obsidian": {
+      "issueNumber": 69,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "cursor": {
+      "issueNumber": 70,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "sublime-text": {
+      "issueNumber": 71,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "github-desktop": {
+      "issueNumber": 72,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "windows-terminal": {
+      "issueNumber": 73,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "slack": {
+      "issueNumber": 74,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "revolt": {
+      "issueNumber": 75,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "ventoy": {
+      "issueNumber": 76,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "localsend": {
+      "issueNumber": 77,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "syncthing": {
+      "issueNumber": 78,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "wiztree": {
+      "issueNumber": 79,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "hwinfo": {
+      "issueNumber": 80,
       "averageRating": null,
       "totalRatings": 0,
       "comments": []
