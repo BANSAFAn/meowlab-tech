@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T19:50:19.786Z",
+  "updatedAt": "2026-12-29T19:54:04.887Z",
   "apps": {
     "chrome": {
       "issueNumber": 1,
@@ -477,6 +477,84 @@
     },
     "hwinfo": {
       "issueNumber": 80,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "steam": {
+      "issueNumber": 83,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "heroic-games-launcher": {
+      "issueNumber": 84,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "lutris": {
+      "issueNumber": 85,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "playnite": {
+      "issueNumber": 86,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "gog-galaxy": {
+      "issueNumber": 87,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "prism-launcher": {
+      "issueNumber": 88,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "reaper": {
+      "issueNumber": 89,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "tenacity": {
+      "issueNumber": 90,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "equalizer-apo": {
+      "issueNumber": 91,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "peace-gui": {
+      "issueNumber": 92,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "voicemeeter": {
+      "issueNumber": 93,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "musescore": {
+      "issueNumber": 94,
+      "averageRating": null,
+      "totalRatings": 0,
+      "comments": []
+    },
+    "strawberry-music-player": {
+      "issueNumber": 95,
       "averageRating": null,
       "totalRatings": 0,
       "comments": []
