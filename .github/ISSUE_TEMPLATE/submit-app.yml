@@ -1,57 +1,59 @@
-name: "✨ Запропонувати програму / Suggest App"
-description: "Додати новий браузер, софт, месенджер або утиліту в каталог MeowLab Tech"
-title: "app: Назва програми"
-labels: ["✨ submission", "📥 needs-review"]
+name: "Submit App / Запропонувати програму"
+description: "Add a new program, game launcher, audio tool, browser, or utility to MeowLab Tech"
+title: "app: Program Name"
+labels: ["submission", "needs-review"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### Додавання нової програми в MeowLab Tech
-        Заповніть форму нижче. Усі програми перевіряються на офіційне джерело, безпеку та ліцензію.
+        Submit a new program to **MeowLab Tech**. All submissions are verified for official links, license, and safety.
   - type: dropdown
     id: category
     attributes:
-      label: Категорія / Category
+      label: Category / Категорія
       options:
-        - "browser (Браузер)"
-        - "creative (Медіа та софт)"
-        - "social (Соцмережі та месенджери)"
-        - "dev (Розробка)"
-        - "utility (Утиліти та система)"
+        - "browser (Browsers)"
+        - "launcher (Game Launchers)"
+        - "audio (Audio & Sound)"
+        - "creative (Creative & Media)"
+        - "social (Social & Messengers)"
+        - "dev (Dev Tools)"
+        - "utility (System Utilities)"
     validations:
       required: true
   - type: input
     id: developer
     attributes:
-      label: Розробник та країна / Developer & Country
-      placeholder: "Наприклад: Mozilla Foundation (US)"
+      label: Developer & Country / Розробник та країна
+      placeholder: "Example: Valve Corporation (US)"
     validations:
       required: true
   - type: input
     id: website
     attributes:
-      label: Офіційний сайт / Official Website
+      label: Official Website / Офіційний сайт
       placeholder: "https://example.com"
     validations:
       required: true
   - type: input
     id: source
     attributes:
-      label: Вихідний код (якщо Open Source) / Source Repository
+      label: Source Repository (optional)
       placeholder: "https://github.com/org/repo"
   - type: dropdown
     id: license
     attributes:
-      label: Відкритість коду / Open Source
+      label: License / Ліцензія
       options:
         - "Open Source (MIT / GPL / Apache / MPL)"
-        - "Closed Source (Freeware / Proprietary)"
+        - "Freeware / Closed Source"
+        - "Freemium / Paid"
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: Опис та оцінка безпеки / Description & Safety notes
-      placeholder: "Коротко опишіть призначення програми, плюси та чи є нюанси приватності/телеметрії..."
+      label: Description & Safety Notes / Опис та безпека
+      placeholder: "Briefly describe what the program does, platforms supported, and any privacy/telemetry notes."
     validations:
       required: true

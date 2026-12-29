@@ -1,4 +1,4 @@
-export type CategoryId = 'browser' | 'creative' | 'social' | 'dev' | 'utility';
+export type CategoryId = 'browser' | 'launcher' | 'audio' | 'creative' | 'social' | 'dev' | 'utility';
 
 export type SafetyLevel = 'safe' | 'caution';
 
@@ -39,6 +39,20 @@ export const CATEGORIES: { id: CategoryId; uk: string; en: string; descUk: strin
     en: 'Browsers',
     descUk: 'Веббраузери для роботи, приватності та розробки',
     descEn: 'Web browsers for work, privacy, and development',
+  },
+  {
+    id: 'launcher',
+    uk: 'Ігрові лаунчери',
+    en: 'Game Launchers',
+    descUk: 'Лаунчери для ПК-ігор, Steam, GOG, Epic та емуляторів',
+    descEn: 'Launchers for PC games, Steam, GOG, Epic, and libraries',
+  },
+  {
+    id: 'audio',
+    uk: 'Аудіо та звук',
+    en: 'Audio & Sound',
+    descUk: 'DAW, аудіоредактори, еквалайзери, мікшери та плеєри',
+    descEn: 'DAWs, audio editors, equalizers, mixers, and music players',
   },
   {
     id: 'creative',

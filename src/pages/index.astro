@@ -5,6 +5,7 @@ import { LANG_LIST, FLAG_SVGS, LANG_FLAG_CODE, I18N_DICT } from '../i18n/transla
 import iconsMap from '../data/icons.json';
 import reviewsData from '../../public/data/reviews.json';
 import '../styles/tech.css';
+import '../styles/paper-tech.css';
 
 const siteOrigin = Astro.site?.origin || 'https://tech.meowlab.fun';
 const canonicalUrl = `${siteOrigin}/`;
@@ -74,8 +75,7 @@ const jsonLd = {
       (function () {
         try {
           const saved = localStorage.getItem('mlt_theme');
-          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+          document.documentElement.setAttribute('data-theme', saved || 'light');
         } catch (_) {}
       })();
     </script>
@@ -97,18 +97,18 @@ const jsonLd = {
           </a>
           <div class="g-eco-switcher" role="navigation" aria-label="MeowLab Ecosystem">
             <a href="https://meowlab.fun/?from=tech" class="g-eco-pill g-eco-mc" data-eco-jump="mc" title="MeowLab — Minecraft Catalog">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="color:#f59e0b">
-                <path d="M8 1 14.5 4.5v7L8 15 1.5 11.5v-7L8 1zm0 1.7L3.2 5.2 8 7.8l4.8-2.6L8 2.7z" />
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <polygon points="8,1.5 14,5 8,8.5 2,5" fill="currentColor" opacity="0.95" />
+                <polygon points="2,5 8,8.5 8,14.5 2,11" fill="currentColor" opacity="0.6" />
+                <polygon points="14,5 8,8.5 8,14.5 14,11" fill="currentColor" opacity="0.35" />
               </svg>
               <span>Minecraft</span>
             </a>
             <span class="g-eco-pill is-active">
-              <span class="g-dots" aria-hidden="true">
-                <i style="background:#4285F4;width:5px;height:5px;"></i>
-                <i style="background:#EA4335;width:5px;height:5px;"></i>
-                <i style="background:#FBBC04;width:5px;height:5px;"></i>
-                <i style="background:#34A853;width:5px;height:5px;"></i>
-              </span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+                <rect x="4" y="4" width="8" height="8" />
+                <path d="M6.5 1.5V4M9.5 1.5V4M6.5 12v2.5M9.5 12v2.5M1.5 6.5H4M1.5 9.5H4M12 6.5h2.5M12 9.5h2.5" />
+              </svg>
               <span>Tech</span>
             </span>
           </div>
@@ -154,7 +154,7 @@ const jsonLd = {
           </div>
 
           <button type="button" id="mlt-theme-btn" class="g-icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
-          <a href="https://github.com/BANSAFAn/meowlab-tech/issues/new/choose" target="_blank" rel="noopener noreferrer" class="g-icon-btn primary">+ GitHub</a>
+          <button type="button" id="mlt-open-submit" class="g-icon-btn primary">+ Submit App</button>
         </div>
       </div>
     </header>
@@ -163,12 +163,10 @@ const jsonLd = {
       <div class="g-hero-card">
         <div class="g-hero-copy">
           <div class="g-hero-eyebrow mono">
-            <span class="g-dots" aria-hidden="true">
-              <i style="background:#4285F4"></i>
-              <i style="background:#EA4335"></i>
-              <i style="background:#FBBC04"></i>
-              <i style="background:#34A853"></i>
-            </span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+              <rect x="4" y="4" width="8" height="8" />
+              <path d="M6.5 1.5V4M9.5 1.5V4M6.5 12v2.5M9.5 12v2.5M1.5 6.5H4M1.5 9.5H4M12 6.5h2.5M12 9.5h2.5" />
+            </svg>
             <span data-i18n="eyebrow">ВІДКРИТИЙ КАТАЛОГ СОФТУ // MEOWLAB TECH</span>
           </div>
           <h1 class="g-hero-title" data-i18n="heroTitle">Перевірені програми, браузери, софт і утиліти</h1>
@@ -389,6 +387,49 @@ const jsonLd = {
           <button type="button" id="drawer-close" class="g-icon-btn" aria-label="Close">✕</button>
         </div>
         <div id="drawer-body" class="g-drawer-body"></div>
+      </div>
+    </div>
+
+    <div id="mlt-submit-modal-bg" class="g-submit-modal-bg" aria-hidden="true">
+      <div class="g-submit-modal" role="dialog" aria-modal="true" aria-labelledby="mlt-submit-title">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.85rem;">
+          <h2 id="mlt-submit-title" style="margin:0;font-family:var(--font-display);font-size:1.25rem;">Submit App via GitHub Issues</h2>
+          <button type="button" id="mlt-submit-close" class="g-icon-btn" aria-label="Close">✕</button>
+        </div>
+        <form id="mlt-submit-form">
+          <div class="g-submit-field">
+            <label for="sub-name">Program Name</label>
+            <input id="sub-name" type="text" required placeholder="e.g. Heroic Games Launcher" />
+          </div>
+          <div class="g-submit-field">
+            <label for="sub-cat">Category</label>
+            <select id="sub-cat">
+              <option value="browser">browser (Browsers)</option>
+              <option value="launcher">launcher (Game Launchers)</option>
+              <option value="audio">audio (Audio &amp; Sound)</option>
+              <option value="creative">creative (Creative &amp; Media)</option>
+              <option value="social">social (Social &amp; Messengers)</option>
+              <option value="dev">dev (Dev Tools)</option>
+              <option value="utility">utility (System Utilities)</option>
+            </select>
+          </div>
+          <div class="g-submit-field">
+            <label for="sub-web">Official Website</label>
+            <input id="sub-web" type="url" required placeholder="https://example.com" />
+          </div>
+          <div class="g-submit-field">
+            <label for="sub-src">Source Repo (optional)</label>
+            <input id="sub-src" type="url" placeholder="https://github.com/org/repo" />
+          </div>
+          <div class="g-submit-field">
+            <label for="sub-desc">Description &amp; Safety Notes</label>
+            <textarea id="sub-desc" rows="3" required placeholder="Platforms, license, why it is useful and safe..."></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;flex-wrap:wrap;">
+            <a href="https://github.com/BANSAFAn/meowlab-tech/issues/new?template=submit-app.yml" target="_blank" rel="noopener noreferrer" class="g-btn">Open Form Directly ↗</a>
+            <button type="submit" class="g-btn filled">Create GitHub Issue ↗</button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -707,6 +748,35 @@ const jsonLd = {
         });
 
         applyLang();
+
+        const submitBg = document.getElementById('mlt-submit-modal-bg');
+        const submitOpen = document.getElementById('mlt-open-submit');
+        const submitClose = document.getElementById('mlt-submit-close');
+        const submitForm = document.getElementById('mlt-submit-form');
+        function closeSubmit() {
+          submitBg?.classList.remove('is-open');
+          submitBg?.setAttribute('aria-hidden', 'true');
+        }
+        submitOpen?.addEventListener('click', () => {
+          submitBg?.classList.add('is-open');
+          submitBg?.setAttribute('aria-hidden', 'false');
+        });
+        submitClose?.addEventListener('click', closeSubmit);
+        submitBg?.addEventListener('click', (e) => {
+          if (e.target === submitBg) closeSubmit();
+        });
+        submitForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = String(document.getElementById('sub-name')?.value || '').trim();
+          const cat = String(document.getElementById('sub-cat')?.value || 'utility').trim();
+          const web = String(document.getElementById('sub-web')?.value || '').trim();
+          const src = String(document.getElementById('sub-src')?.value || '').trim();
+          const desc = String(document.getElementById('sub-desc')?.value || '').trim();
+          const title = encodeURIComponent(`app: ${name}`);
+          const body = encodeURIComponent(`### Category\n${cat}\n\n### Website\n${web}\n\n### Source\n${src || 'N/A'}\n\n### Description\n${desc}\n`);
+          window.open(`https://github.com/BANSAFAn/meowlab-tech/issues/new?labels=submission,needs-review&title=${title}&body=${body}`, '_blank', 'noopener');
+          closeSubmit();
+        });
       })();
     </script>
   </body>

@@ -58,5 +58,18 @@
   "bruno": "/icons/bruno.svg",
   "bitwarden": "/icons/bitwarden.svg",
   "keepassxc": "/icons/keepassxc.svg",
-  "rufus": "/icons/rufus.png"
+  "rufus": "/icons/rufus.png",
+  "steam": "/icons/steam.svg",
+  "heroic-games-launcher": "/icons/heroic-games-launcher.svg",
+  "lutris": "/icons/lutris.svg",
+  "playnite": "/icons/playnite.png",
+  "gog-galaxy": "/icons/gog-galaxy.svg",
+  "prism-launcher": "/icons/prism-launcher.png",
+  "reaper": "/icons/reaper.png",
+  "tenacity": "/icons/tenacity.png",
+  "equalizer-apo": "/icons/equalizer-apo.png",
+  "peace-gui": "/icons/peace-gui.png",
+  "voicemeeter": "/icons/voicemeeter.png",
+  "musescore": "/icons/musescore.png",
+  "strawberry-music-player": "/icons/strawberry-music-player.png"
 }
